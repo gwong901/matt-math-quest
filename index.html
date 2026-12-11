@@ -310,18 +310,93 @@
   }
   .screen-enter { animation: screenEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
 
-  .balance-beam {
-    transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(2deg); }
   }
-  .clock-hand {
-    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  @keyframes saberShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -28; }
+  }
+  @keyframes coinDrop {
+    0% { transform: translateY(-16px) scale(0.75); opacity: 0; }
+    65% { transform: translateY(2px) scale(1.06); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes shapeRollOk {
+    0% { transform: translateX(-34px) rotate(0deg); }
+    50% { transform: translateX(34px) rotate(360deg); }
+    100% { transform: translateX(-34px) rotate(0deg); }
+  }
+  @keyframes shapeRollFail {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    20% { transform: translateX(6px) rotate(6deg); }
+    40% { transform: translateX(-3px) rotate(-4deg); }
+    60% { transform: translateX(4px) rotate(3deg); }
+  }
+  @keyframes shapeStackOk {
+    0% { transform: translateY(-34px); opacity: 0; }
+    35%, 80% { transform: translateY(0px); opacity: 1; }
+    100% { transform: translateY(-34px); opacity: 0; }
+  }
+  @keyframes shapeStackFail {
+    0% { transform: translate(0, -34px) rotate(0deg); opacity: 0; }
+    28% { transform: translate(0, -4px) rotate(0deg); opacity: 1; }
+    68% { transform: translate(38px, 24px) rotate(52deg); opacity: 1; }
+    100% { transform: translate(48px, 34px) rotate(72deg); opacity: 0; }
+  }
+  @keyframes balanceBreath {
+    0%, 100% { transform: rotate(-0.9deg); }
+    50% { transform: rotate(0.9deg); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .screen-enter, .balance-beam, .clock-hand, .saber-blade-fill, .progress-fill {
-      animation: none !important;
-      transition: none !important;
-    }
+  .balance-beam {
+    transition: transform 0.45s cubic-bezier(0.34, 1.5, 0.64, 1);
+  }
+  .balance-beam.level-idle {
+    animation: balanceBreath 3.2s ease-in-out infinite;
+  }
+  .clock-hand {
+    transition: transform 0.48s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+  .clock-hand.live-tick {
+    transition: transform 0.08s linear;
+  }
+  .abacus-bead {
+    transition: transform 0.34s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.22s ease;
+  }
+  .ruler-smooth {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .route-flow {
+    stroke-dasharray: 9 5;
+    animation: dashFlow 0.9s linear infinite;
+  }
+  .coin-pop {
+    animation: coinDrop 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .bar-smooth {
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .anim-roll-ok { animation: shapeRollOk 2.4s ease-in-out infinite; }
+  .anim-roll-fail { animation: shapeRollFail 1.4s ease-in-out infinite; }
+  .anim-stack-ok { animation: shapeStackOk 2.4s ease-in-out infinite; }
+  .anim-stack-fail { animation: shapeStackFail 2.2s ease-in-out infinite; }
+
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 90;
   }
 
   input[type="range"] {
@@ -343,10 +418,10 @@
     justify-content: center;
     gap: 4px;
     cursor: pointer;
-    transition: transform 0.12s ease, border-color 0.15s ease;
+    transition: transform 0.14s cubic-bezier(0.34, 1.5, 0.64, 1), border-color 0.15s ease;
   }
-  .coin-btn:hover { border-color: var(--primary, #2563eb); }
-  .coin-btn:active { transform: scale(0.94); }
+  .coin-btn:hover { border-color: var(--primary, #2563eb); transform: translateY(-2px); }
+  .coin-btn:active { transform: scale(0.92); }
 
   /* Subtle Kid-Friendly Hero Overlays (Star Wars, Marvel, Lego, Batman/Joker) */
   .hero-watermark {
@@ -355,6 +430,7 @@
     user-select: none;
     opacity: 0.11;
     z-index: 0;
+    animation: gentleFloat 6.2s ease-in-out infinite;
   }
   .card-fg {
     position: relative;
@@ -380,7 +456,10 @@
   .saber-blade-fill {
     height: 100%;
     border-radius: 0 999px 999px 0;
-    transition: width 0.35s ease;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    background-image: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: saberShimmer 2.6s linear infinite;
     box-shadow: inset 0 2px 3px rgba(255,255,255,0.45);
   }
   .sidekick-btn {
@@ -396,20 +475,31 @@
     background-color: var(--card, #ffffff);
     color: var(--foreground, #182033);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0.16s ease;
     white-space: nowrap;
   }
   .sidekick-btn:hover {
     border-color: var(--primary, #2563eb);
+    transform: translateY(-1px);
   }
   .sidekick-btn.active {
     border-color: var(--primary, #2563eb);
     background-color: color-mix(in srgb, var(--primary, #2563eb) 13%, var(--card, #ffffff));
     color: var(--primary, #2563eb);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .screen-enter, .balance-beam, .clock-hand, .abacus-bead, .ruler-smooth,
+    .saber-blade-fill, .progress-fill, .hero-watermark, .route-flow,
+    .anim-roll-ok, .anim-roll-fail, .anim-stack-ok, .anim-stack-fail {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 </style>
 </head>
 <body>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
 <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
 
 <div class="app-shell">
@@ -807,8 +897,8 @@ let uiState = {
   // Lab internal states
   abacus: { h: 1, t: 3, u: 5, challengeIdx: 0, challengeSolved: false },
   balance: { puzzleIdx: 0, guess: 4, colA: 47, colB: 28, colOp: '+', colStep: 0 },
-  shapes: { selected3d: 'cylinder', testResult: '', angleDeg: 90, selected2d: 'hexagon' },
-  clock: { hour: 3, min: 15, addMins: 45, calStart: 27, calEnd: 30 },
+  shapes: { selected3d: 'cylinder', shapeAnim: 'idle', testResult: '', angleDeg: 90, selected2d: 'hexagon' },
+  clock: { hour: 3, min: 15, totalMins: 195, playing: false, playTimer: null, addMins: 45, calStart: 27, calEnd: 30 },
   money: { mode: 'shop', itemIdx: 0, tray: [], exchangeCoin: 200, exchangeTarget: 20 },
   measure: { obj: 'octopus', startCm: 3, lenCm: 8, routeChoice: null, weightOrder: [] },
   olympiad: { modelType: 'fewer', lollipopCount: 21, groupSize: 5, circledGroups: 0 },
@@ -817,6 +907,81 @@ let uiState = {
   // Test state
   test: { active: false, mode: 'practice', topic: 'all', level: 1, questions: [], idx: 0, answers: {}, timerSec: 0, timerId: null, paused: false, finished: false, showHint: false }
 };
+
+/* --- 60fps Continuous Celebration Star & Lego-Dot Particle Burst --- */
+let fxParticles = [];
+let fxRaf = null;
+function launchCelebrationBurst(count = 20) {
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.getElementById('fx-canvas');
+    if (!canvas || !canvas.getContext) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const colors = ['#2563eb', '#eab308', '#16a34a', '#ef4444', '#7c3aed', '#38bdf8'];
+    const originX = w * 0.5, originY = h * 0.42;
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const spd = 2.6 + Math.random() * 4.8;
+      fxParticles.push({
+        x: originX + (Math.random() - 0.5) * 60,
+        y: originY + (Math.random() - 0.5) * 30,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 2.2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.18,
+        size: 5 + Math.random() * 6,
+        color: colors[i % colors.length],
+        shape: i % 2 === 0 ? 'star' : 'brick',
+        life: 1
+      });
+    }
+    if (!fxRaf) {
+      const tick = () => {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const p = fxParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14; // gentle gravity
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          p.life -= 0.018;
+          if (p.life <= 0) { fxParticles.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.shape === 'star') {
+            ctx.beginPath();
+            for (let s = 0; s < 5; s++) {
+              const a1 = (s * 4 * Math.PI) / 5 - Math.PI / 2;
+              const r1 = p.size;
+              ctx[s === 0 ? 'moveTo' : 'lineTo'](Math.cos(a1) * r1, Math.sin(a1) * r1);
+            }
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size * 0.7, -p.size * 0.45, p.size * 1.4, p.size * 0.9);
+          }
+          ctx.restore();
+        }
+        if (fxParticles.length > 0) {
+          fxRaf = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          fxRaf = null;
+        }
+      };
+      fxRaf = requestAnimationFrame(tick);
+    }
+  } catch (e) {}
+}
 
 function selectHero(heroId) {
   if (!HERO_BUDDIES[heroId]) return;
@@ -869,6 +1034,7 @@ function recordAnswer(topicId, isCorrect, mistakeObj) {
     if (progress.streak > progress.bestStreak) progress.bestStreak = progress.streak;
     progress.stars += 3;
     playSound('correct');
+    launchCelebrationBurst(18);
   } else {
     progress.streak = 0;
     playSound('wrong');
@@ -885,6 +1051,7 @@ function markLabExplored(worldId) {
     progress.labsExplored[worldId] = true;
     progress.stars += 10;
     playSound('celebrate');
+    launchCelebrationBurst(28);
     saveProgress();
     showToast('Lab Mastered! +10 Stars');
   } else {
@@ -1117,18 +1284,17 @@ function renderAbacusSVG(h, t, u, opts = {}) {
   const beadRy = opts.compact ? 5.5 : 7;
 
   let inner = '';
-  // Base wooden/slate stand
   inner += `<rect x="14" y="${baseY}" width="${w - 28}" height="28" rx="8" fill="color-mix(in srgb, var(--foreground, #182033) 10%, var(--card, #ffffff))" stroke="var(--border, #cbd5e1)" stroke-width="2"/>`;
   cols.forEach((col, ci) => {
     const cx = startX + ci * spacing;
-    // Rod
     inner += `<line x1="${cx}" y1="${rodTop}" x2="${cx}" y2="${baseY}" stroke="var(--muted-foreground, #64748b)" stroke-width="4" stroke-linecap="round"/>`;
-    // Beads
-    for (let b = 0; b < col.v; b++) {
+    // 9 persistent beads so DOM morphing smoothly slides beads down/up the rod!
+    for (let b = 0; b < 9; b++) {
       const cy = baseY - 8 - b * beadGap;
-      inner += `<ellipse cx="${cx}" cy="${cy}" rx="${beadRx}" ry="${beadRy}" fill="${col.c}" stroke="var(--card, #ffffff)" stroke-width="1.6"/>`;
+      const active = b < col.v;
+      const dy = active ? 0 : -26;
+      inner += `<ellipse class="abacus-bead" cx="${cx}" cy="${cy}" rx="${beadRx}" ry="${beadRy}" fill="${col.c}" stroke="var(--card, #ffffff)" stroke-width="1.6" style="transform: translateY(${dy}px); opacity: ${active ? 1 : 0};"/>`;
     }
-    // Label
     inner += `<text x="${cx}" y="${baseY + 19}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground, #182033)">${col.k}</text>`;
   });
   return `<svg viewBox="0 0 ${w} ${hSvg}" class="mx-auto block" style="width:100%; max-width:${w}px; height:auto;" role="img" aria-label="Abacus showing ${showH ? h + ' hundreds, ' : ''}${t} tens and ${u} units">${inner}</svg>`;
@@ -1137,12 +1303,9 @@ function renderAbacusSVG(h, t, u, opts = {}) {
 function renderClockSVG(hour, min, opts = {}) {
   const size = opts.size || 190;
   const cx = 100, cy = 100, r = 86;
-  const minAngle = (min * 6 - 90) * Math.PI / 180;
-  const hrAngle = (((hour % 12) + min / 60) * 30 - 90) * Math.PI / 180;
-  const mx = cx + Math.cos(minAngle) * 62;
-  const my = cy + Math.sin(minAngle) * 62;
-  const hx = cx + Math.cos(hrAngle) * 44;
-  const hy = cy + Math.sin(hrAngle) * 44;
+  const minDeg = typeof opts.totalMins === 'number' ? opts.totalMins * 6 : min * 6;
+  const hrDeg = typeof opts.totalMins === 'number' ? opts.totalMins * 0.5 : ((hour % 12) + min / 60) * 30;
+  const handCls = opts.liveTick ? 'clock-hand live-tick' : 'clock-hand';
 
   let arcSvg = '';
   if (opts.elapsedMins && opts.elapsedMins > 0 && opts.elapsedMins < 60) {
@@ -1151,7 +1314,7 @@ function renderClockSVG(hour, min, opts = {}) {
     const x1 = cx + Math.cos(startA) * 70, y1 = cy + Math.sin(startA) * 70;
     const x2 = cx + Math.cos(endA) * 70, y2 = cy + Math.sin(endA) * 70;
     const large = opts.elapsedMins > 30 ? 1 : 0;
-    arcSvg = `<path d="M ${cx} ${cy} L ${x1} ${y1} A 70 70 0 ${large} 1 ${x2} ${y2} Z" fill="color-mix(in srgb, var(--chart-4, #d97706) 22%, transparent)"/>`;
+    arcSvg = `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A 70 70 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="color-mix(in srgb, var(--chart-4, #d97706) 22%, transparent)"/>`;
   }
 
   let ticks = '';
@@ -1159,14 +1322,14 @@ function renderClockSVG(hour, min, opts = {}) {
     const a = (i * 6 - 90) * Math.PI / 180;
     const isHour = i % 5 === 0;
     const r1 = isHour ? r - 10 : r - 5;
-    ticks += `<line x1="${cx + Math.cos(a) * r1}" y1="${cy + Math.sin(a) * r1}" x2="${cx + Math.cos(a) * (r - 2)}" y2="${cy + Math.sin(a) * (r - 2)}" stroke="${isHour ? 'var(--foreground, #182033)' : 'var(--muted-foreground, #94a3b8)'}" stroke-width="${isHour ? 2.4 : 1.1}"/>`;
+    ticks += `<line x1="${(cx + Math.cos(a) * r1).toFixed(1)}" y1="${(cy + Math.sin(a) * r1).toFixed(1)}" x2="${(cx + Math.cos(a) * (r - 2)).toFixed(1)}" y2="${(cy + Math.sin(a) * (r - 2)).toFixed(1)}" stroke="${isHour ? 'var(--foreground, #182033)' : 'var(--muted-foreground, #94a3b8)'}" stroke-width="${isHour ? 2.4 : 1.1}"/>`;
   }
   let nums = '';
   for (let n = 1; n <= 12; n++) {
     const a = (n * 30 - 90) * Math.PI / 180;
     const nx = cx + Math.cos(a) * 66;
     const ny = cy + Math.sin(a) * 66 + 5;
-    nums += `<text x="${nx}" y="${ny}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground, #182033)">${n}</text>`;
+    nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground, #182033)">${n}</text>`;
   }
 
   return `<svg viewBox="0 0 200 200" class="mx-auto block" style="width:100%; max-width:${size}px; height:auto;" role="img" aria-label="Clock showing ${formatDigital(hour, min)}">
@@ -1175,8 +1338,8 @@ function renderClockSVG(hour, min, opts = {}) {
     ${arcSvg}
     ${ticks}
     ${nums}
-    <line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="var(--foreground, #182033)" stroke-width="6" stroke-linecap="round"/>
-    <line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="var(--primary, #2563eb)" stroke-width="4" stroke-linecap="round"/>
+    <line class="${handCls}" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 44}" stroke="var(--foreground, #182033)" stroke-width="6" stroke-linecap="round" style="transform-origin: 100px 100px; transform: rotate(${hrDeg}deg);"/>
+    <line class="${handCls}" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 62}" stroke="var(--primary, #2563eb)" stroke-width="4" stroke-linecap="round" style="transform-origin: 100px 100px; transform: rotate(${minDeg}deg);"/>
     <circle cx="${cx}" cy="${cy}" r="6" fill="var(--chart-6, #e11d48)"/>
   </svg>`;
 }
@@ -1319,10 +1482,11 @@ function renderAngleSVG(deg, size = 190) {
 
 function renderBalanceSVG(leftLabel, rightLabel, tiltDeg = 0) {
   const color = tiltDeg === 0 ? 'var(--success, #16a34a)' : 'var(--warning, #d97706)';
+  const beamCls = tiltDeg === 0 ? 'balance-beam level-idle' : 'balance-beam';
   return `<svg viewBox="0 0 300 132" class="w-full max-w-xs mx-auto block" role="img" aria-label="Balance scale comparing ${leftLabel} and ${rightLabel}">
     <polygon points="150,74 128,122 172,122" fill="color-mix(in srgb, var(--foreground, #182033) 14%, var(--card, #ffffff))" stroke="var(--foreground, #182033)" stroke-width="2.2" stroke-linejoin="round"/>
     <line x1="95" y1="122" x2="205" y2="122" stroke="var(--foreground, #182033)" stroke-width="4" stroke-linecap="round"/>
-    <g class="balance-beam" style="transform-origin: 150px 74px; transform: rotate(${tiltDeg}deg);">
+    <g class="${beamCls}" style="transform-origin: 150px 74px; transform: rotate(${tiltDeg}deg);">
       <line x1="48" y1="74" x2="252" y2="74" stroke="${color}" stroke-width="5" stroke-linecap="round"/>
       <rect x="24" y="34" width="84" height="36" rx="10" fill="color-mix(in srgb, var(--primary, #2563eb) 14%, var(--card, #ffffff))" stroke="var(--primary, #2563eb)" stroke-width="2.2"/>
       <text x="66" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground, #182033)">${leftLabel}</text>
@@ -1336,11 +1500,18 @@ function renderBalanceSVG(leftLabel, rightLabel, tiltDeg = 0) {
 function renderRouteMapSVG(r1a, r1b, r2a, r2b, highlight = null) {
   const cTop = highlight === 'top' ? 'var(--success, #16a34a)' : 'var(--chart-1, #2563eb)';
   const cBot = highlight === 'bot' ? 'var(--success, #16a34a)' : 'var(--chart-4, #d97706)';
+  const topPath = 'M 48 82 L 170 32 L 292 82';
+  const botPath = 'M 48 82 L 170 132 L 292 82';
+  const activePath = highlight === 'top' ? topPath : highlight === 'bot' ? botPath : '';
+  const activeColor = highlight === 'top' ? cTop : cBot;
   return `<svg viewBox="0 0 340 165" class="w-full max-w-md mx-auto block" role="img" aria-label="Town map comparing two routes">
-    <line x1="48" y1="82" x2="170" y2="32" stroke="${cTop}" stroke-width="${highlight === 'top' ? 5 : 3}" stroke-dasharray="${highlight === 'top' ? '' : '6 4'}"/>
-    <line x1="170" y1="32" x2="292" y2="82" stroke="${cTop}" stroke-width="${highlight === 'top' ? 5 : 3}" stroke-dasharray="${highlight === 'top' ? '' : '6 4'}"/>
-    <line x1="48" y1="82" x2="170" y2="132" stroke="${cBot}" stroke-width="${highlight === 'bot' ? 5 : 3}" stroke-dasharray="${highlight === 'bot' ? '' : '6 4'}"/>
-    <line x1="170" y1="132" x2="292" y2="82" stroke="${cBot}" stroke-width="${highlight === 'bot' ? 5 : 3}" stroke-dasharray="${highlight === 'bot' ? '' : '6 4'}"/>
+    <path d="${topPath}" fill="none" stroke="${cTop}" stroke-width="${highlight === 'top' ? 5 : 3}" class="${highlight === 'top' ? 'route-flow' : ''}" stroke-dasharray="${highlight === 'top' ? '' : '6 4'}"/>
+    <path d="${botPath}" fill="none" stroke="${cBot}" stroke-width="${highlight === 'bot' ? 5 : 3}" class="${highlight === 'bot' ? 'route-flow' : ''}" stroke-dasharray="${highlight === 'bot' ? '' : '6 4'}"/>
+    ${activePath ? `
+      <circle r="6" fill="${activeColor}" stroke="#ffffff" stroke-width="2">
+        <animateMotion dur="2.2s" repeatCount="indefinite" path="${activePath}"/>
+      </circle>
+    ` : ''}
     <text x="98" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="${cTop}">${r1a} m</text>
     <text x="242" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="${cTop}">${r1b} m</text>
     <text x="98" y="127" text-anchor="middle" font-size="12" font-weight="800" fill="${cBot}">${r2a} m</text>
@@ -2379,6 +2550,7 @@ function adjustAbacus(col, delta) {
     uiState.abacus.challengeSolved = true;
     addStars(5, 'Abacus Challenge Solved! +5 Stars');
     playSound('celebrate');
+    launchCelebrationBurst(24);
   }
   render();
 }
@@ -2466,7 +2638,7 @@ function setBalanceGuess(val) {
   const p = BALANCE_PUZZLES[uiState.balance.puzzleIdx];
   uiState.balance.guess = Math.max(0, Math.min(40, val));
   playSound(uiState.balance.guess === p.target ? 'celebrate' : 'click');
-  if (uiState.balance.guess === p.target) showToast('Perfect Balance!');
+  if (uiState.balance.guess === p.target) { showToast('Perfect Balance!'); launchCelebrationBurst(20); }
   render();
 }
 
@@ -2554,12 +2726,24 @@ function renderShapesLab() {
   const info = SHAPE_3D_INFO[s.selected3d];
   const angleLabel = s.angleDeg < 90 ? 'ACUTE Angle (< 90°)' : s.angleDeg === 90 ? 'RIGHT Angle (= 90°)' : 'OBTUSE Angle (> 90°)';
   const angleColor = s.angleDeg < 90 ? 'bg-success-soft text-success-c' : s.angleDeg === 90 ? 'bg-primary-soft text-primary-c' : 'bg-error-soft text-error-c';
+  const rollCls = s.shapeAnim === 'roll' ? (info.roll ? 'anim-roll-ok' : 'anim-roll-fail') : '';
+  const stackCls = s.shapeAnim === 'stack' ? (info.stack ? 'anim-stack-ok' : 'anim-stack-fail') : '';
 
   return `
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <!-- 3-D Shape Explorer -->
+      <!-- 3-D Shape Explorer with Live Roll & Stack Physics -->
       <div class="surface-card p-5 space-y-4">
-        <h3 class="font-extrabold text-lg">3-D Shape Property Tester</h3>
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-extrabold text-lg">3-D Shape Physics Tester</h3>
+          <div class="flex gap-1.5">
+            <button class="btn-secondary !min-h-[34px] !px-3 text-xs ${s.shapeAnim === 'roll' ? 'bg-primary-soft text-primary-c' : ''}" onclick="uiState.shapes.shapeAnim=(uiState.shapes.shapeAnim==='roll'?'idle':'roll'); playSound('click'); render();">
+              ${s.shapeAnim === 'roll' ? '⏹ Stop Roll' : '▶ Test Roll'}
+            </button>
+            <button class="btn-secondary !min-h-[34px] !px-3 text-xs ${s.shapeAnim === 'stack' ? 'bg-primary-soft text-primary-c' : ''}" onclick="uiState.shapes.shapeAnim=(uiState.shapes.shapeAnim==='stack'?'idle':'stack'); playSound('click'); render();">
+              ${s.shapeAnim === 'stack' ? '⏹ Stop Stack' : '▶ Test Stack'}
+            </button>
+          </div>
+        </div>
         <div class="flex flex-wrap gap-1.5">
           ${Object.keys(SHAPE_3D_INFO).map(k => `
             <button class="pill-tab !min-h-[36px] !px-3 text-xs ${s.selected3d === k ? 'active' : ''}" onclick="uiState.shapes.selected3d='${k}'; playSound('click'); render();">
@@ -2567,8 +2751,18 @@ function renderShapesLab() {
             </button>
           `).join('')}
         </div>
-        <div class="surface-subtle p-4 flex flex-col sm:flex-row items-center gap-4">
-          <div class="shrink-0">${render3DShapeSVG(s.selected3d, 125)}</div>
+        <div class="surface-subtle p-4 flex flex-col sm:flex-row items-center gap-4 overflow-hidden">
+          <div class="shrink-0 w-40 h-36 flex flex-col items-center justify-end relative">
+            ${s.shapeAnim === 'stack' ? `
+              <div class="${stackCls}" style="position:absolute; top:2px; width:72px; height:68px;">
+                ${render3DShapeSVG(s.selected3d, 68)}
+              </div>
+            ` : ''}
+            <div class="${rollCls}" style="width:94px; height:88px;">
+              ${render3DShapeSVG(s.selected3d, 88)}
+            </div>
+            <div class="w-full h-1.5 rounded-full mt-1" style="background-color: var(--border, #cbd5e1);"></div>
+          </div>
           <div class="space-y-2 text-center sm:text-left">
             <h4 class="text-lg font-black">${info.name}</h4>
             <div class="flex flex-wrap justify-center sm:justify-start gap-1.5">
@@ -2577,6 +2771,13 @@ function renderShapesLab() {
               <span class="badge-chip ${info.point ? 'bg-warning-soft text-warning-c' : 'text-muted'}">${info.point ? '▲ Pointed Top' : '▬ No Pointed Top'}</span>
             </div>
             <p class="text-sm text-muted">${info.note}</p>
+            <p class="text-xs font-bold text-primary-c">
+              ${s.shapeAnim === 'roll'
+                ? (info.roll ? 'Watch it roll smoothly on its curved surface!' : 'Flat faces stop it from rolling!')
+                : s.shapeAnim === 'stack'
+                  ? (info.stack ? 'Flat top & bottom let it stack steadily!' : 'Curved or pointed top makes the top block slide off!')
+                  : 'Tap "▶ Test Roll" or "▶ Test Stack" above to watch it move!'}
+            </p>
           </div>
         </div>
       </div>
@@ -2607,11 +2808,46 @@ function renderShapesLab() {
 }
 
 /* --- LAB 4: CLOCK & CALENDAR LAB --- */
+function syncClockFromTotal() {
+  let mod = uiState.clock.totalMins % 720;
+  if (mod < 0) mod += 720;
+  uiState.clock.hour = Math.floor(mod / 60) || 12;
+  uiState.clock.min = mod % 60;
+}
+
+function stopClockPlay() {
+  if (uiState.clock.playTimer) {
+    clearInterval(uiState.clock.playTimer);
+    uiState.clock.playTimer = null;
+  }
+  uiState.clock.playing = false;
+}
+
+function toggleClockPlay() {
+  if (uiState.clock.playing) {
+    stopClockPlay();
+    playSound('click');
+    render();
+    return;
+  }
+  uiState.clock.playing = true;
+  playSound('click');
+  uiState.clock.playTimer = setInterval(() => {
+    if (uiState.tab !== 'learn' || uiState.activeWorld !== 'time') {
+      stopClockPlay();
+      return;
+    }
+    uiState.clock.totalMins += 1;
+    syncClockFromTotal();
+    render();
+  }, 110);
+  render();
+}
+
 function stepClock(deltaMins) {
-  let tot = ((uiState.clock.hour % 12) * 60 + uiState.clock.min + deltaMins) % 720;
-  if (tot < 0) tot += 720;
-  uiState.clock.hour = Math.floor(tot / 60) || 12;
-  uiState.clock.min = tot % 60;
+  stopClockPlay();
+  uiState.clock.totalMins += deltaMins;
+  syncClockFromTotal();
   playSound('click');
   render();
 }
@@ -2632,13 +2868,18 @@ function renderClockCalendarLab() {
 
   return `
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <!-- Interactive Clock -->
+      <!-- Interactive Clock with Continuous Play Mode -->
       <div class="surface-card p-5 space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <h3 class="font-extrabold text-lg">Interactive Analogue Clock</h3>
-          <span class="text-xl font-black text-primary-c">${formatDigital(c.hour, c.min)}</span>
+          <div class="flex items-center gap-2">
+            <button class="btn-primary !min-h-[34px] !px-3 text-xs" onclick="toggleClockPlay()">
+              ${c.playing ? '⏸ Pause' : '▶ Play Clock'}
+            </button>
+            <span class="text-xl font-black text-primary-c tabular-nums">${formatDigital(c.hour, c.min)}</span>
+          </div>
         </div>
-        ${renderClockSVG(c.hour, c.min, { size: 205, elapsedMins: c.addMins < 60 ? c.addMins : 0 })}
+        ${renderClockSVG(c.hour, c.min, { size: 205, totalMins: c.totalMins, liveTick: c.playing, elapsedMins: c.addMins < 60 ? c.addMins : 0 })}
         <div class="text-center font-extrabold text-base">"${timeToPhrase(c.hour, c.min)}"</div>
         <div class="flex flex-wrap justify-center gap-1.5">
           ${[-30, -15, -5, 5, 15, 30, 60].map(d => `
@@ -2691,6 +2932,7 @@ function addTrayCoin(val) {
   const tot = uiState.money.tray.reduce((s, v) => s + v, 0);
   if (tot === item.price) {
     playSound('celebrate');
+    launchCelebrationBurst(24);
     showToast(`Exact payment for ${item.name}!`);
   }
   render();
@@ -2717,14 +2959,25 @@ function renderHKMoneyLab() {
           </div>
         </div>
 
-        <div class="surface-subtle p-4 flex items-center justify-between flex-wrap gap-3">
-          <div>
-            <div class="text-xs font-bold text-muted">Price to Pay</div>
-            <div class="text-2xl font-black text-primary-c">${item.name}: ${formatHKD(item.price)}</div>
+        <div class="surface-subtle p-4 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <div class="text-xs font-bold text-muted">Price to Pay</div>
+              <div class="text-2xl font-black text-primary-c">${item.name}: ${formatHKD(item.price)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs font-bold text-muted">Your Coin Tray (${m.tray.length} ${m.tray.length === 1 ? 'coin' : 'coins'})</div>
+              <div class="text-2xl font-black ${diff === 0 ? 'text-success-c' : diff > 0 ? 'text-warning-c' : ''}">${formatHKD(trayTotal)}</div>
+            </div>
           </div>
-          <div class="text-right">
-            <div class="text-xs font-bold text-muted">Your Coin Tray (${m.tray.length} ${m.tray.length === 1 ? 'coin' : 'coins'})</div>
-            <div class="text-2xl font-black ${diff === 0 ? 'text-success-c' : diff > 0 ? 'text-warning-c' : ''}">${formatHKD(trayTotal)}</div>
+          <div class="min-h-[44px] flex flex-wrap items-center gap-1.5 pt-1 border-t" style="border-color: var(--border, #dfe6f2);">
+            ${m.tray.length === 0
+              ? `<span class="text-xs text-muted">Coins you tap below will bounce right onto your tray here!</span>`
+              : m.tray.map(v => {
+                  const cObj = HK_COINS.find(x => x.val === v);
+                  return `<span class="coin-pop inline-flex">${renderHKCoinSVG(cObj, 34)}</span>`;
+                }).join('')
+            }
           </div>
         </div>
 
