@@ -13,12 +13,12 @@
 <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <style>
   :root {
-    --background: #f6f8fc;
+    --background: #f0f6ff;
     --card: #ffffff;
-    --border: #dfe6f2;
+    --border: #d8e3f5;
     --foreground: #182033;
-    --muted: #eef2f8;
-    --muted-foreground: #5a6782;
+    --muted: #eef3fb;
+    --muted-foreground: #4d5b76;
     --primary: #2563eb;
     --primary-foreground: #ffffff;
     --success: #16a34a;
@@ -53,68 +53,74 @@
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html {
+    font-size: 17px;
+  }
+  @media (min-width: 640px) {
+    html { font-size: 18px; }
+  }
   html, body {
     margin: 0;
     padding: 0;
-    background-color: var(--background, #f6f8fc);
+    background-color: color-mix(in srgb, var(--primary, #2563eb) 5%, var(--background, #f0f6ff));
     color: var(--foreground, #182033);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.55;
     overflow-x: hidden;
   }
 
   .app-shell {
     min-height: 100vh;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
   @media (min-width: 1024px) {
-    .app-shell { padding-bottom: 40px; }
+    .app-shell { padding-bottom: 48px; }
   }
 
   .surface-card {
     background-color: var(--card, #ffffff);
-    border: 1px solid var(--border, #dfe6f2);
-    border-radius: 18px;
-    box-shadow: 0 2px 10px color-mix(in srgb, var(--foreground, #182033) 5%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--primary, #2563eb) 14%, var(--border, #d8e3f5));
+    border-radius: 20px;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--primary, #2563eb) 7%, transparent);
   }
 
   .surface-subtle {
-    background-color: color-mix(in srgb, var(--muted, #eef2f8) 65%, var(--card, #ffffff));
-    border: 1px solid var(--border, #dfe6f2);
-    border-radius: 14px;
+    background-color: color-mix(in srgb, var(--primary, #2563eb) 6%, var(--card, #ffffff));
+    border: 1.5px solid color-mix(in srgb, var(--primary, #2563eb) 14%, var(--border, #dfe6f2));
+    border-radius: 16px;
   }
 
-  .text-muted { color: var(--muted-foreground, #5a6782); }
+  .text-muted { color: var(--muted-foreground, #4d5b76); }
   .text-primary-c { color: var(--primary, #2563eb); }
   .text-success-c { color: var(--success, #16a34a); }
   .text-warning-c { color: var(--warning, #d97706); }
   .text-error-c { color: var(--error, #dc2626); }
 
   .bg-primary-soft {
-    background-color: color-mix(in srgb, var(--primary, #2563eb) 12%, transparent);
-    border-color: color-mix(in srgb, var(--primary, #2563eb) 28%, transparent);
+    background-color: color-mix(in srgb, var(--primary, #2563eb) 14%, transparent);
+    border-color: color-mix(in srgb, var(--primary, #2563eb) 34%, transparent);
   }
   .bg-success-soft {
-    background-color: color-mix(in srgb, var(--success, #16a34a) 13%, transparent);
-    border-color: color-mix(in srgb, var(--success, #16a34a) 30%, transparent);
+    background-color: color-mix(in srgb, var(--success, #16a34a) 15%, transparent);
+    border-color: color-mix(in srgb, var(--success, #16a34a) 36%, transparent);
   }
   .bg-warning-soft {
-    background-color: color-mix(in srgb, var(--warning, #d97706) 14%, transparent);
-    border-color: color-mix(in srgb, var(--warning, #d97706) 32%, transparent);
+    background-color: color-mix(in srgb, var(--warning, #d97706) 17%, transparent);
+    border-color: color-mix(in srgb, var(--warning, #d97706) 38%, transparent);
   }
   .bg-error-soft {
-    background-color: color-mix(in srgb, var(--error, #dc2626) 12%, transparent);
-    border-color: color-mix(in srgb, var(--error, #dc2626) 30%, transparent);
+    background-color: color-mix(in srgb, var(--error, #dc2626) 14%, transparent);
+    border-color: color-mix(in srgb, var(--error, #dc2626) 34%, transparent);
   }
 
   .btn-primary {
     background-color: var(--primary, #2563eb);
     color: var(--primary-foreground, #ffffff);
     border: 1px solid transparent;
-    border-radius: 13px;
-    font-weight: 700;
-    min-height: 44px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    min-height: 46px;
     padding: 10px 18px;
     cursor: pointer;
     transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
@@ -122,18 +128,20 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--primary, #2563eb) 24%, transparent);
   }
-  .btn-primary:hover { opacity: 0.93; }
+  .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
   .btn-primary:active { transform: scale(0.97); }
   .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
   .btn-secondary {
     background-color: var(--card, #ffffff);
     color: var(--foreground, #182033);
-    border: 1.5px solid var(--border, #d5dfef);
-    border-radius: 13px;
-    font-weight: 600;
-    min-height: 44px;
+    border: 1.5px solid color-mix(in srgb, var(--primary, #2563eb) 20%, var(--border, #d5dfef));
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    min-height: 46px;
     padding: 9px 16px;
     cursor: pointer;
     transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
@@ -143,20 +151,20 @@
     gap: 7px;
   }
   .btn-secondary:hover {
-    background-color: color-mix(in srgb, var(--primary, #2563eb) 7%, var(--card, #ffffff));
-    border-color: color-mix(in srgb, var(--primary, #2563eb) 40%, var(--border, #d5dfef));
+    background-color: color-mix(in srgb, var(--primary, #2563eb) 9%, var(--card, #ffffff));
+    border-color: color-mix(in srgb, var(--primary, #2563eb) 46%, var(--border, #d5dfef));
   }
   .btn-secondary:active { transform: scale(0.97); }
 
   .pill-tab {
-    min-height: 42px;
+    min-height: 44px;
     padding: 8px 15px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 14px;
+    border-radius: 13px;
+    font-weight: 800;
+    font-size: 0.88rem;
     cursor: pointer;
-    border: 1px solid transparent;
-    color: var(--muted-foreground, #5a6782);
+    border: 1.5px solid transparent;
+    color: var(--muted-foreground, #4d5b76);
     background: transparent;
     transition: all 0.15s ease;
     display: inline-flex;
@@ -166,12 +174,12 @@
   }
   .pill-tab:hover {
     color: var(--foreground, #182033);
-    background-color: color-mix(in srgb, var(--foreground, #182033) 5%, transparent);
+    background-color: color-mix(in srgb, var(--primary, #2563eb) 8%, transparent);
   }
   .pill-tab.active {
     background-color: var(--primary, #2563eb);
     color: var(--primary-foreground, #ffffff);
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--primary, #2563eb) 28%, transparent);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--primary, #2563eb) 30%, transparent);
   }
 
   .mobile-nav {
@@ -181,9 +189,9 @@
     bottom: 0;
     z-index: 50;
     background-color: var(--card, #ffffff);
-    border-top: 1px solid var(--border, #dfe6f2);
+    border-top: 2px solid color-mix(in srgb, var(--primary, #2563eb) 18%, var(--border, #dfe6f2));
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -4px 16px color-mix(in srgb, var(--foreground, #182033) 7%, transparent);
+    box-shadow: 0 -4px 16px color-mix(in srgb, var(--primary, #2563eb) 9%, transparent);
   }
   .mobile-nav-btn {
     display: flex;
@@ -191,11 +199,11 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 52px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted-foreground, #5a6782);
+    min-height: 54px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted-foreground, #4d5b76);
     background: transparent;
     border: none;
     cursor: pointer;
@@ -204,20 +212,20 @@
   }
   .mobile-nav-btn.active {
     color: var(--primary, #2563eb);
-    background-color: color-mix(in srgb, var(--primary, #2563eb) 11%, transparent);
+    background-color: color-mix(in srgb, var(--primary, #2563eb) 13%, transparent);
   }
 
   .choice-btn {
     width: 100%;
     text-align: left;
-    min-height: 52px;
-    padding: 12px 16px;
-    border-radius: 14px;
-    border: 2px solid var(--border, #d8e1f0);
+    min-height: 58px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 2px solid color-mix(in srgb, var(--primary, #2563eb) 20%, var(--border, #d8e1f0));
     background-color: var(--card, #ffffff);
     color: var(--foreground, #182033);
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 1.05rem;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.14s ease;
     display: flex;
@@ -226,36 +234,37 @@
   }
   .choice-btn:hover:not(:disabled) {
     border-color: var(--primary, #2563eb);
-    background-color: color-mix(in srgb, var(--primary, #2563eb) 6%, var(--card, #ffffff));
+    background-color: color-mix(in srgb, var(--primary, #2563eb) 8%, var(--card, #ffffff));
+    transform: translateY(-1px);
   }
   .choice-btn:active:not(:disabled) { transform: scale(0.985); }
   .choice-btn.selected {
     border-color: var(--primary, #2563eb);
-    background-color: color-mix(in srgb, var(--primary, #2563eb) 11%, var(--card, #ffffff));
+    background-color: color-mix(in srgb, var(--primary, #2563eb) 13%, var(--card, #ffffff));
   }
   .choice-btn.correct {
     border-color: var(--success, #16a34a);
-    background-color: color-mix(in srgb, var(--success, #16a34a) 14%, var(--card, #ffffff));
+    background-color: color-mix(in srgb, var(--success, #16a34a) 16%, var(--card, #ffffff));
     color: var(--foreground, #182033);
   }
   .choice-btn.wrong {
     border-color: var(--error, #dc2626);
-    background-color: color-mix(in srgb, var(--error, #dc2626) 13%, var(--card, #ffffff));
+    background-color: color-mix(in srgb, var(--error, #dc2626) 15%, var(--card, #ffffff));
     color: var(--foreground, #182033);
   }
 
   .world-card {
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    transition: transform 0.18s ease, border-color 0.16s ease, box-shadow 0.18s ease;
     cursor: pointer;
+    border-top-width: 5px;
   }
   .world-card:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--primary, #2563eb) 45%, var(--border, #dfe6f2));
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--foreground, #182033) 8%, transparent);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--primary, #2563eb) 12%, transparent);
   }
 
   .progress-track {
-    height: 10px;
+    height: 11px;
     border-radius: 999px;
     background-color: color-mix(in srgb, var(--foreground, #182033) 10%, transparent);
     overflow: hidden;
@@ -268,15 +277,15 @@
 
   .toast-banner {
     position: fixed;
-    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%) translateY(140px);
     opacity: 0;
     z-index: 80;
     padding: 11px 20px;
     border-radius: 999px;
-    font-weight: 700;
-    font-size: 14px;
+    font-weight: 800;
+    font-size: 0.9rem;
     background-color: var(--foreground, #182033);
     color: var(--background, #ffffff);
     box-shadow: 0 8px 24px color-mix(in srgb, var(--foreground, #182033) 22%, transparent);
@@ -293,11 +302,11 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    border: 1px solid var(--border, #dfe6f2);
+    font-size: 0.78rem;
+    font-weight: 800;
+    border: 1.5px solid var(--border, #dfe6f2);
     white-space: nowrap;
   }
 
@@ -488,10 +497,68 @@
     color: var(--primary, #2563eb);
   }
 
+  /* Interactive Pop-Out Cartoon Hero Companion */
+  @keyframes heroBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    40% { transform: translateY(-6px) rotate(-3deg); }
+    70% { transform: translateY(-2px) rotate(2deg); }
+  }
+  .hero-popup {
+    position: fixed;
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    z-index: 85;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: min(350px, calc(100vw - 28px));
+    transform: translateY(150%) scale(0.92);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.24s ease;
+  }
+  @media (min-width: 1024px) {
+    .hero-popup { right: 24px; bottom: 24px; }
+  }
+  .hero-popup.show {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .hero-popup-bubble {
+    background-color: var(--card, #ffffff);
+    color: var(--foreground, #182033);
+    border: 2.5px solid var(--primary, #2563eb);
+    border-radius: 18px 18px 4px 18px;
+    padding: 10px 14px;
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--foreground, #182033) 18%, transparent);
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .hero-popup-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    background-color: var(--card, #ffffff);
+    border: 2.5px solid var(--primary, #2563eb);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--foreground, #182033) 18%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    animation: heroBounce 1.8s ease-in-out infinite;
+  }
+  .hero-avatar-wave {
+    animation: heroBounce 3.2s ease-in-out infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .screen-enter, .balance-beam, .clock-hand, .abacus-bead, .ruler-smooth,
     .saber-blade-fill, .progress-fill, .hero-watermark, .route-flow,
-    .anim-roll-ok, .anim-roll-fail, .anim-stack-ok, .anim-stack-fail {
+    .anim-roll-ok, .anim-roll-fail, .anim-stack-ok, .anim-stack-fail,
+    .hero-popup-avatar, .hero-avatar-wave {
       animation: none !important;
       transition: none !important;
     }
@@ -501,6 +568,10 @@
 <body>
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
 <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
+<div id="hero-popup" class="hero-popup" onclick="hideHeroPopup()" role="status" aria-live="polite" title="Tap to close">
+  <div id="hero-popup-bubble" class="hero-popup-bubble"></div>
+  <div id="hero-popup-avatar" class="hero-popup-avatar"></div>
+</div>
 
 <div class="app-shell">
   <!-- Top Header -->
@@ -720,50 +791,154 @@ const HK_COINS = [
   { val: 10,   label: '10¢', type: 'gold-small', size: 32 }
 ];
 
-/* --- Signature Hero Characters & Items (Clean Minimal Inline SVGs) --- */
+/* --- Signature Hero Characters & Items (Cute Cartoon + Iconic Items SVGs) --- */
 const HERO_BUDDIES = {
   jedi: {
     id: 'jedi',
-    name: 'Jedi',
-    icon: 'lightsaber',
+    name: 'Baby Jedi',
+    icon: 'yoda',
+    item: 'lightsaber',
     watermark: 'r2_droid',
-    greeting: 'May the Math Force be with you, Matt!'
+    color: '#16a34a',
+    greeting: 'May the Math Force be with you, Matt!',
+    cheers: ['Strong with numbers, you are, Matt!', 'Jedi Master level math!', 'Awesome Force focus!']
+  },
+  spidey: {
+    id: 'spidey',
+    name: 'Spider-Hero',
+    icon: 'spidey',
+    item: 'shield',
+    watermark: 'spidey',
+    color: '#dc2626',
+    greeting: 'My Math-Sense is tingling, Matt!',
+    cheers: ['Thwip! Nailed that answer, Matt!', 'Super Spider-Math swing!', 'Web-tastic job!']
+  },
+  ironman: {
+    id: 'ironman',
+    name: 'Iron Hero',
+    icon: 'ironman',
+    item: 'arc_reactor',
+    watermark: 'arc_reactor',
+    color: '#d97706',
+    greeting: 'Suit powered up to 100%! Ready, Matt?',
+    cheers: ['Genius math calculation, Matt!', 'Arc Reactor powered up!', 'Iron-sharp thinking!']
   },
   captain: {
     id: 'captain',
-    name: 'Marvel Shield',
-    icon: 'shield',
+    name: 'Cap Shield',
+    icon: 'cap_hero',
+    item: 'shield',
     watermark: 'shield',
-    greeting: 'Shields up! Ready for your Math Quest, Matt?'
+    color: '#2563eb',
+    greeting: 'Shields up! Ready for Math Quest, Matt?',
+    cheers: ['Bullseye with the shield, Matt!', 'True Avenger math teamwork!', 'Captain-level focus!']
   },
   lego: {
     id: 'lego',
-    name: 'Lego Builder',
+    name: 'Lego Buddy',
     icon: 'lego_minifig',
+    item: 'lego',
     watermark: 'lego',
-    greeting: "Let's build super math skills brick by brick, Matt!"
+    color: '#eab308',
+    greeting: "Let's build super math brick by brick, Matt!",
+    cheers: ['Everything is AWESOME, Matt!', 'Master Builder brain!', 'Snapped right into place!']
   },
   batman: {
     id: 'batman',
     name: 'Bat Hero',
-    icon: 'batman',
+    icon: 'bat_hero',
+    item: 'batman',
     watermark: 'batman',
-    greeting: "Ready to crack Gotham's math mysteries, Matt?"
+    color: '#4f46e5',
+    greeting: "Ready to solve Gotham's math mysteries, Matt?",
+    cheers: ['Case cracked, Detective Matt!', 'Bat-Computer agrees — 100% right!', 'Gotham is proud of you!']
   }
 };
 
 const WORLD_HERO_META = {
-  numbers:  { icon: 'lego',         badge: 'Lego Bricks' },
-  algebra:  { icon: 'lightsaber',   badge: 'Jedi Balance' },
-  shapes:   { icon: 'shield',       badge: 'Cap Shield' },
-  time:     { icon: 'arc_reactor',  badge: 'Hero Chrono' },
-  money:    { icon: 'lego_minifig', badge: 'Lego Shop' },
-  measure:  { icon: 'batman',       badge: 'Bat-Tracker' },
-  olympiad: { icon: 'joker',        badge: 'Joker Traps' }
+  numbers:  { icon: 'lego',         char: 'lego_minifig', badge: 'Lego Bricks' },
+  algebra:  { icon: 'lightsaber',   char: 'yoda',         badge: 'Jedi Balance' },
+  shapes:   { icon: 'shield',       char: 'cap_hero',     badge: 'Cap Shield' },
+  time:     { icon: 'arc_reactor',  char: 'ironman',      badge: 'Iron Chrono' },
+  money:    { icon: 'lego_minifig', char: 'spidey',       badge: 'Hero Shop' },
+  measure:  { icon: 'batman',       char: 'bat_hero',     badge: 'Bat-Tracker' },
+  olympiad: { icon: 'joker',        char: 'joker',        badge: 'Joker Traps' }
 };
 
 function renderHeroSVG(kind, size = 36) {
   const s = size;
+  // --- 1. Cute Cartoon Baby Jedi (Pointed green ears + warm robe + mini green saber) ---
+  if (kind === 'yoda') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M 16 28 Q 5 22 4 28 Q 7 35 17 34 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+      <path d="M 48 28 Q 59 22 60 28 Q 57 35 47 34 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+      <path d="M 18 44 Q 32 39 46 44 L 50 58 Q 32 61 14 58 Z" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+      <path d="M 24 44 L 32 54 L 40 44" fill="#fde68a" stroke="#78350f" stroke-width="1.6"/>
+      <ellipse cx="32" cy="30" rx="17" ry="15" fill="#4ade80" stroke="#15803d" stroke-width="2.2"/>
+      <circle cx="25.5" cy="29" r="3.8" fill="#0f172a"/>
+      <circle cx="38.5" cy="29" r="3.8" fill="#0f172a"/>
+      <circle cx="26.8" cy="27.6" r="1.3" fill="#ffffff"/>
+      <circle cx="39.8" cy="27.6" r="1.3" fill="#ffffff"/>
+      <path d="M 27 37 Q 32 41 37 37" stroke="#14532d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <rect x="52" y="12" width="4" height="24" rx="2" fill="#22c55e" stroke="#bbf7d0" stroke-width="1"/>
+      <rect x="51" y="36" width="6" height="9" rx="1.5" fill="#64748b"/>
+    </svg>`;
+  }
+  // --- 2. Cute Cartoon Spider-Hero ---
+  if (kind === 'spidey') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M 15 58 Q 16 44 32 44 Q 48 44 49 58 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+      <path d="M 24 46 L 32 56 L 40 46 Z" fill="#ef4444"/>
+      <ellipse cx="32" cy="28" rx="19" ry="20" fill="#ef4444" stroke="#991b1b" stroke-width="2.2"/>
+      <line x1="32" y1="8" x2="32" y2="48" stroke="#991b1b" stroke-width="1.1" opacity="0.45"/>
+      <line x1="14" y1="28" x2="50" y2="28" stroke="#991b1b" stroke-width="1.1" opacity="0.45"/>
+      <line x1="18" y1="15" x2="46" y2="41" stroke="#991b1b" stroke-width="1.1" opacity="0.45"/>
+      <line x1="46" y1="15" x2="18" y2="41" stroke="#991b1b" stroke-width="1.1" opacity="0.45"/>
+      <path d="M 18 24 Q 24 22 29 30 Q 22 35 18 24 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 46 24 Q 40 22 35 30 Q 42 35 46 24 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+    </svg>`;
+  }
+  // --- 3. Cute Cartoon Iron Hero ---
+  if (kind === 'ironman') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M 15 58 Q 17 45 32 45 Q 47 45 49 58 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+      <circle cx="32" cy="52" r="4.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="14" y="9" width="36" height="38" rx="14" fill="#dc2626" stroke="#991b1b" stroke-width="2.2"/>
+      <path d="M 20 17 L 26 17 L 27 21 L 37 21 L 38 17 L 44 17 L 45 36 Q 32 45 19 36 Z" fill="#facc15" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="21" y="26" width="8.5" height="4.2" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <rect x="34.5" y="26" width="8.5" height="4.2" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <line x1="27" y1="37" x2="37" y2="37" stroke="#991b1b" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`;
+  }
+  // --- 4. Cute Cartoon Captain Shield Hero ---
+  if (kind === 'cap_hero') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M 14 58 Q 16 45 32 45 Q 48 45 50 58 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+      <circle cx="32" cy="27" r="18" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.2"/>
+      <path d="M 17 31 Q 32 34 47 31 L 46 37 Q 32 47 18 37 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+      <text x="32" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">A</text>
+      <circle cx="25" cy="28" r="2.8" fill="#ffffff"/>
+      <circle cx="39" cy="28" r="2.8" fill="#ffffff"/>
+      <circle cx="25.4" cy="28" r="1.4" fill="#0f172a"/>
+      <circle cx="39.4" cy="28" r="1.4" fill="#0f172a"/>
+      <path d="M 27 37 Q 32 41 37 37" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <circle cx="49" cy="48" r="11" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+      <circle cx="49" cy="48" r="7.5" fill="#ffffff"/>
+      <circle cx="49" cy="48" r="4.5" fill="#1d4ed8"/>
+    </svg>`;
+  }
+  // --- 5. Cute Cartoon Bat Hero ---
+  if (kind === 'bat_hero') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M 13 58 Q 15 45 32 45 Q 49 45 51 58 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <ellipse cx="32" cy="52" rx="7" ry="4" fill="#facc15"/>
+      <path d="M 17 24 L 18 8 L 26 16 Q 32 14 38 16 L 46 8 L 47 24 A 16 16 0 1 1 17 24 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 20 33 Q 32 36 44 33 L 43 38 Q 32 46 21 38 Z" fill="#fed7aa"/>
+      <polygon points="21,26 29,28.5 22,30.5" fill="#ffffff"/>
+      <polygon points="43,26 35,28.5 42,30.5" fill="#ffffff"/>
+      <path d="M 28 38 Q 32 40.5 36 38" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>`;
+  }
   if (kind === 'lightsaber') {
     return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <g transform="rotate(-45 32 32)">
@@ -845,6 +1020,30 @@ function renderHeroSVG(kind, size = 36) {
     <rect x="20" y="46" width="24" height="3.5" rx="1.5" fill="#2563eb"/>
     <rect x="24" y="51.5" width="16" height="2.5" rx="1" fill="#94a3b8"/>
   </svg>`;
+}
+
+let heroPopupTimer = null;
+function showHeroPopup(charKey, message, accentColor) {
+  try {
+    const box = document.getElementById('hero-popup');
+    const bubble = document.getElementById('hero-popup-bubble');
+    const avatar = document.getElementById('hero-popup-avatar');
+    if (!box || !bubble || !avatar) return;
+    const borderCol = accentColor || 'var(--primary, #2563eb)';
+    bubble.textContent = message;
+    bubble.style.borderColor = borderCol;
+    avatar.style.borderColor = borderCol;
+    avatar.innerHTML = renderHeroSVG(charKey || 'yoda', 54);
+    box.classList.add('show');
+    clearTimeout(heroPopupTimer);
+    heroPopupTimer = setTimeout(() => box.classList.remove('show'), 3400);
+  } catch (e) {}
+}
+
+function hideHeroPopup() {
+  const box = document.getElementById('hero-popup');
+  if (box) box.classList.remove('show');
+  clearTimeout(heroPopupTimer);
 }
 
 function renderSaberBar(pct, bladeColor) {
@@ -988,7 +1187,8 @@ function selectHero(heroId) {
   progress.hero = heroId;
   saveProgress();
   playSound('click');
-  showToast(`Sidekick switched to ${HERO_BUDDIES[heroId].name}!`);
+  const b = HERO_BUDDIES[heroId];
+  showHeroPopup(b.icon, b.greeting, b.color);
   render();
 }
 
@@ -1027,6 +1227,7 @@ function recordAnswer(topicId, isCorrect, mistakeObj) {
   progress.totalAnswered += 1;
   if (!progress.topics[topicId]) progress.topics[topicId] = { answered: 0, correct: 0 };
   progress.topics[topicId].answered += 1;
+  const activeBuddy = HERO_BUDDIES[progress.hero] || HERO_BUDDIES.jedi;
   if (isCorrect) {
     progress.totalCorrect += 1;
     progress.topics[topicId].correct += 1;
@@ -1035,9 +1236,16 @@ function recordAnswer(topicId, isCorrect, mistakeObj) {
     progress.stars += 3;
     playSound('correct');
     launchCelebrationBurst(18);
+    // Rotate guest hero on streaks >= 3 so multiple heroes cheer Matt on!
+    const allBuddies = Object.values(HERO_BUDDIES);
+    const cheerBuddy = progress.streak >= 3 && progress.streak % 2 === 1 ? pick(allBuddies) : activeBuddy;
+    const cheerLine = pick(cheerBuddy.cheers);
+    showHeroPopup(cheerBuddy.icon, `${cheerLine} (+3 Stars)`, cheerBuddy.color);
   } else {
     progress.streak = 0;
     playSound('wrong');
+    const helper = pick([HERO_BUDDIES.captain, HERO_BUDDIES.lego, HERO_BUDDIES.jedi]);
+    showHeroPopup(helper.icon, 'Good try, Matt! Check the explanation — heroes get stronger from every try!', helper.color);
     if (mistakeObj) {
       progress.mistakes.unshift({ ...mistakeObj, topic: topicId, ts: Date.now() });
       if (progress.mistakes.length > 25) progress.mistakes.length = 25;
@@ -1047,15 +1255,16 @@ function recordAnswer(topicId, isCorrect, mistakeObj) {
 }
 
 function markLabExplored(worldId) {
+  const hMeta = WORLD_HERO_META[worldId] || { char: 'yoda' };
   if (!progress.labsExplored[worldId]) {
     progress.labsExplored[worldId] = true;
     progress.stars += 10;
     playSound('celebrate');
     launchCelebrationBurst(28);
     saveProgress();
-    showToast('Lab Mastered! +10 Stars');
+    showHeroPopup(hMeta.char, 'Lab Mastered! +10 Stars earned, Matt!', 'var(--success, #16a34a)');
   } else {
-    showToast('You already mastered this lab! Great review!');
+    showHeroPopup(hMeta.char, 'Great review, Matt! Practice makes a true Math Hero!', 'var(--primary, #2563eb)');
   }
   render();
 }
@@ -2242,12 +2451,27 @@ function switchTab(tab) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+const WORLD_TIPS = {
+  numbers:  'Tap + and − to slide H-T-U beads like Lego bricks!',
+  algebra:  'Balance both sides of the Math Force until the beam turns green!',
+  shapes:   'Tap "▶ Test Roll" or "▶ Test Stack" to test each 3-D shape!',
+  time:     'Try "▶ Play Clock" to watch time sweep around the dial!',
+  money:    'Tap Hong Kong coins to build the exact shop price!',
+  measure:  'Bat-tip: Always subtract Start from End on the ruler!',
+  olympiad: 'Hehe! Can you outsmart my tricky math word traps, Matt?'
+};
+
 function openWorldLab(worldId) {
   uiState.tab = 'learn';
   uiState.activeWorld = worldId;
   playSound('click');
   updateHeaderStats();
   render();
+  const hMeta = WORLD_HERO_META[worldId] || { char: 'yoda' };
+  const w = WORLDS.find(x => x.id === worldId);
+  if (WORLD_TIPS[worldId]) {
+    showHeroPopup(hMeta.char, WORLD_TIPS[worldId], w ? w.accent : 'var(--primary, #2563eb)');
+  }
   const activePill = document.querySelector('#world-switcher .pill-tab.active');
   if (activePill && activePill.scrollIntoView) {
     activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -2365,42 +2589,43 @@ function renderSyllabusMap() {
 
   return `
     <div class="space-y-5">
-      <!-- Welcome Hero with Subtle Character Overlay & Sidekick Selector -->
-      <section class="surface-card p-5 sm:p-6 relative overflow-hidden">
-        <!-- Subtle Top Lego-Stud Accent Strip -->
+      <!-- Welcome Hero with Colorful Top Bar, Animated Cartoon Hero & 6-Hero Sidekick Selector -->
+      <section class="surface-card p-5 sm:p-6 relative overflow-hidden" style="border-top: 5px solid ${buddy.color};">
+        <!-- Colorful Top Lego-Stud Accent Strip -->
         <div class="flex items-center gap-1.5 mb-3" aria-hidden="true">
-          <span class="w-3 h-1.5 rounded-full" style="background-color:#ef4444; opacity:0.75;"></span>
-          <span class="w-3 h-1.5 rounded-full" style="background-color:#2563eb; opacity:0.75;"></span>
-          <span class="w-3 h-1.5 rounded-full" style="background-color:#eab308; opacity:0.85;"></span>
-          <span class="w-3 h-1.5 rounded-full" style="background-color:#16a34a; opacity:0.75;"></span>
+          <span class="w-4 h-2 rounded-full" style="background-color:#ef4444;"></span>
+          <span class="w-4 h-2 rounded-full" style="background-color:#2563eb;"></span>
+          <span class="w-4 h-2 rounded-full" style="background-color:#eab308;"></span>
+          <span class="w-4 h-2 rounded-full" style="background-color:#16a34a;"></span>
+          <span class="w-4 h-2 rounded-full" style="background-color:#7c3aed;"></span>
         </div>
 
         <!-- Subtle Background Watermark of Matt's Chosen Hero -->
         <div class="hero-watermark" style="right:-10px; bottom:-14px; opacity:0.10;">
-          ${renderHeroSVG(buddy.watermark, 156)}
+          ${renderHeroSVG(buddy.watermark, 160)}
         </div>
 
         <div class="card-fg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-2.5 max-w-2xl">
+          <div class="space-y-3 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="badge-chip bg-primary-soft text-primary-c">Level ${lvl.level}: ${lvl.title}</span>
               <span class="badge-chip bg-success-soft text-success-c">${exploredCount} / 7 Visual Labs Explored</span>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center shrink-0">
-                ${renderHeroSVG(buddy.icon, 36)}
-              </div>
-              <h2 class="text-xl sm:text-3xl font-black tracking-tight leading-tight">${buddy.greeting}</h2>
+            <div class="flex items-center gap-3.5">
+              <button class="hero-avatar-wave w-16 h-16 rounded-2xl surface-subtle flex items-center justify-center shrink-0 cursor-pointer border-2" style="border-color:${buddy.color};" onclick="showHeroPopup('${buddy.icon}', '${buddy.cheers[0].replace(/'/g, "\\'")}', '${buddy.color}'); playSound('click');" title="Tap your hero!">
+                ${renderHeroSVG(buddy.icon, 50)}
+              </button>
+              <h2 class="text-xl sm:text-2xl font-black tracking-tight leading-tight">${buddy.greeting}</h2>
             </div>
             <p class="text-sm sm:text-base text-muted">
-              Every world below is built from your Hong Kong Grade 1 past papers and Olympiad puzzles. Pick your hero sidekick and tap any world to start!
+              Every world below is built from your Hong Kong Grade 1 past papers and Olympiad puzzles. Pick your cartoon hero and tap any world to play!
             </p>
-            <!-- Hero Sidekick Switcher -->
-            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <span class="text-xs font-bold text-muted mr-1">Sidekick:</span>
+            <!-- 6-Hero Sidekick Switcher -->
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <span class="text-xs font-extrabold text-muted mr-0.5">Choose Hero:</span>
               ${Object.values(HERO_BUDDIES).map(b => `
                 <button class="sidekick-btn ${b.id === buddy.id ? 'active' : ''}" onclick="selectHero('${b.id}')">
-                  ${renderHeroSVG(b.icon, 18)}
+                  ${renderHeroSVG(b.icon, 24)}
                   <span>${b.name}</span>
                 </button>
               `).join('')}
@@ -2429,19 +2654,19 @@ function renderSyllabusMap() {
           ${WORLDS.map(w => {
             const mastery = getWorldMastery(w.id);
             const labDone = !!progress.labsExplored[w.id];
-            const hMeta = WORLD_HERO_META[w.id] || { icon: 'lego', badge: 'Quest' };
+            const hMeta = WORLD_HERO_META[w.id] || { icon: 'lego', char: 'lego_minifig', badge: 'Quest' };
             return `
-              <div class="surface-card world-card relative overflow-hidden p-5 flex flex-col justify-between gap-4" onclick="openWorldLab('${w.id}')">
+              <div class="surface-card world-card relative overflow-hidden p-5 flex flex-col justify-between gap-4" style="border-top-color: ${w.accent};" onclick="openWorldLab('${w.id}')">
                 <!-- Subtle Signature Item Watermark -->
-                <div class="hero-watermark" style="right:-10px; top:-8px; opacity:0.09;">
-                  ${renderHeroSVG(hMeta.icon, 92)}
+                <div class="hero-watermark" style="right:-10px; top:-8px; opacity:0.10;">
+                  ${renderHeroSVG(hMeta.icon, 96)}
                 </div>
 
                 <div class="card-fg space-y-3">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-3">
-                      <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border" style="background-color: color-mix(in srgb, ${w.accent} 13%, var(--card, #ffffff)); border-color: color-mix(in srgb, ${w.accent} 32%, var(--border, #dfe6f2));">
-                        ${renderHeroSVG(hMeta.icon, 32)}
+                      <div class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border-2" style="background-color: color-mix(in srgb, ${w.accent} 14%, var(--card, #ffffff)); border-color: color-mix(in srgb, ${w.accent} 40%, var(--border, #dfe6f2));">
+                        ${renderHeroSVG(hMeta.char, 42)}
                       </div>
                       <div>
                         <div class="text-xs font-extrabold" style="color:${w.accent};">World ${w.num} • ${hMeta.badge}</div>
@@ -2548,9 +2773,10 @@ function adjustAbacus(col, delta) {
   const ch = ABACUS_CHALLENGES[uiState.abacus.challengeIdx];
   if (ch && ch.check(uiState.abacus.h, uiState.abacus.t, uiState.abacus.u) && !uiState.abacus.challengeSolved) {
     uiState.abacus.challengeSolved = true;
-    addStars(5, 'Abacus Challenge Solved! +5 Stars');
+    addStars(5);
     playSound('celebrate');
     launchCelebrationBurst(24);
+    showHeroPopup('lego_minifig', 'Everything is AWESOME! You cracked the Abacus mission! (+5 Stars)', '#eab308');
   }
   render();
 }
@@ -2638,7 +2864,7 @@ function setBalanceGuess(val) {
   const p = BALANCE_PUZZLES[uiState.balance.puzzleIdx];
   uiState.balance.guess = Math.max(0, Math.min(40, val));
   playSound(uiState.balance.guess === p.target ? 'celebrate' : 'click');
-  if (uiState.balance.guess === p.target) { showToast('Perfect Balance!'); launchCelebrationBurst(20); }
+  if (uiState.balance.guess === p.target) { showHeroPopup('yoda', 'Perfect balance in the Math Force, Matt!', '#16a34a'); launchCelebrationBurst(20); }
   render();
 }
 
@@ -2933,7 +3159,7 @@ function addTrayCoin(val) {
   if (tot === item.price) {
     playSound('celebrate');
     launchCelebrationBurst(24);
-    showToast(`Exact payment for ${item.name}!`);
+    showHeroPopup('spidey', `Web-tastic! Exact HK coins for ${item.name}!`, '#dc2626');
   }
   render();
 }
@@ -3198,17 +3424,17 @@ function renderOlympiadLab() {
    9. TAB 2: MATH GAMES ARCADE (4 Interactive Mini-Games)
    ========================================================================= */
 const GAMES_LIST = [
-  { id: 'digit_forger', title: 'Abacus & Digit Forger', world: 'numbers', heroIcon: 'lego', accent: 'var(--chart-1, #2563eb)', desc: 'Stack digit cards like Lego bricks to forge the smallest or largest odd/even number!' },
-  { id: 'coin_cashier', title: 'HK Coin Cashier', world: 'money', heroIcon: 'lego_minifig', accent: 'var(--chart-5, #16a34a)', desc: 'Run the HK Lego & snack shop! Tap authentic HK coins for exact payment & fewest coins!' },
-  { id: 'symbol_detective', title: 'Symbol Balance Detective', world: 'algebra', heroIcon: 'lightsaber', accent: 'var(--chart-2, #7c3aed)', desc: 'Balance the Math Force! Crack symbol equations, scales, and missing-digit puzzles!' },
-  { id: 'speed_dash', title: 'Hero Clock & Riddle Dash', world: 'time', heroIcon: 'joker', accent: 'var(--chart-4, #d97706)', desc: 'Outsmart the Joker’s fast rounds of telling time, 3-D shapes, and tricky patterns!' }
+  { id: 'digit_forger', title: 'Abacus & Digit Forger', world: 'numbers', heroIcon: 'lego', char: 'lego_minifig', accent: 'var(--chart-1, #2563eb)', desc: 'Stack digit cards like Lego bricks to forge the smallest or largest odd/even number!' },
+  { id: 'coin_cashier', title: 'HK Coin Cashier', world: 'money', heroIcon: 'lego_minifig', char: 'spidey', accent: 'var(--chart-5, #16a34a)', desc: 'Run the HK Hero Shop! Tap authentic HK coins for exact payment & fewest coins!' },
+  { id: 'symbol_detective', title: 'Symbol Balance Detective', world: 'algebra', heroIcon: 'lightsaber', char: 'yoda', accent: 'var(--chart-2, #7c3aed)', desc: 'Balance the Math Force! Crack symbol equations, scales, and missing-digit puzzles!' },
+  { id: 'speed_dash', title: 'Hero Clock & Riddle Dash', world: 'time', heroIcon: 'joker', char: 'ironman', accent: 'var(--chart-4, #d97706)', desc: 'Outsmart the Joker’s fast rounds of telling time, 3-D shapes, and tricky patterns!' }
 ];
 
 function renderGamesHub() {
   const buddy = HERO_BUDDIES[progress.hero] || HERO_BUDDIES.jedi;
   return `
     <div class="space-y-5">
-      <div class="surface-card relative overflow-hidden p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="surface-card relative overflow-hidden p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-top: 5px solid ${buddy.color};">
         <div class="hero-watermark" style="right:10px; bottom:-24px; opacity:0.06;">
           ${renderHeroSVG(buddy.watermark, 108)}
         </div>
@@ -3225,15 +3451,15 @@ function renderGamesHub() {
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         ${GAMES_LIST.map(g => `
-          <div class="surface-card world-card relative overflow-hidden p-5 flex flex-col justify-between gap-4" onclick="startGame('${g.id}')">
+          <div class="surface-card world-card relative overflow-hidden p-5 flex flex-col justify-between gap-4" style="border-top-color: ${g.accent};" onclick="startGame('${g.id}')">
             <div class="hero-watermark" style="right:-8px; top:-8px; opacity:0.10;">
               ${renderHeroSVG(g.heroIcon, 94)}
             </div>
             <div class="card-fg space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-11 h-11 rounded-2xl surface-subtle flex items-center justify-center shrink-0">
-                    ${renderHeroSVG(g.heroIcon, 30)}
+                  <div class="w-13 h-13 p-1 rounded-2xl surface-subtle flex items-center justify-center shrink-0">
+                    ${renderHeroSVG(g.char, 40)}
                   </div>
                   <span class="badge-chip text-white" style="background-color:${g.accent}; border-color:transparent;">6 Rounds • +Stars</span>
                 </div>
@@ -3787,15 +4013,15 @@ function renderActiveTest() {
       </div>
 
       <!-- Question Card -->
-      <div class="surface-card p-5 sm:p-6 space-y-4">
+      <div class="surface-card p-5 sm:p-6 space-y-4" style="border-top: 5px solid ${(WORLDS.find(x => x.id === q.topic) || WORLDS[0]).accent};">
         <div class="flex items-center justify-between gap-2">
           <span class="badge-chip bg-primary-soft text-primary-c">${q.tag}</span>
-          ${isPractice ? `<button class="btn-secondary !min-h-[34px] !px-3 text-xs" onclick="uiState.test.showHint=!uiState.test.showHint; render();">💡 ${t.showHint ? 'Hide Hint' : 'Show Hint'}</button>` : ''}
+          ${isPractice ? `<button class="btn-secondary !min-h-[38px] !px-3.5 text-xs" onclick="uiState.test.showHint=!uiState.test.showHint; if(uiState.test.showHint){showHeroPopup('bat_hero', 'Detective clue unlocked! Read the hint carefully, Matt!', '#4f46e5');} playSound('click'); render();">💡 ${t.showHint ? 'Hide Hint' : 'Show Hint'}</button>` : ''}
         </div>
 
-        <div class="text-lg sm:text-xl font-extrabold whitespace-pre-line">${q.prompt}</div>
+        <div class="text-xl sm:text-2xl font-extrabold leading-snug whitespace-pre-line">${q.prompt}</div>
         ${q.visual ? `<div class="py-1">${q.visual}</div>` : ''}
-        ${t.showHint && isPractice ? `<div class="p-3 rounded-xl bg-warning-soft text-sm font-semibold">💡 Hint: ${q.hint}</div>` : ''}
+        ${t.showHint && isPractice ? `<div class="p-3.5 rounded-xl bg-warning-soft text-base font-bold flex items-center gap-2.5"><span class="shrink-0">${renderHeroSVG('bat_hero', 32)}</span><span>Hint: ${q.hint}</span></div>` : ''}
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           ${q.choices.map((ch, i) => {
