@@ -1327,8 +1327,24 @@ function launchCelebrationBurst(count = 20) {
   } catch (e) {}
 }
 
+function syncQuestionLanguage(q, lang) {
+  if (!q || !q.variants || !q.variants[lang]) return null;
+  const oldChoices = Array.isArray(q.choices) ? q.choices.slice() : [];
+  const v = q.variants[lang];
+  q.tag = v.tag;
+  q.prompt = v.prompt;
+  q.visual = v.visual;
+  q.answer = v.answer;
+  q.choices = v.choices.slice();
+  q.hint = v.hint;
+  q.explanation = v.explanation;
+  q.lang = lang;
+  return { oldChoices, newChoices: q.choices };
+}
+
 function toggleLanguage() {
   progress.lang = progress.lang === 'zh' ? 'en' : 'zh';
+  const lang = progress.lang;
   saveProgress();
   playSound('click');
   const b = HERO_BUDDIES[progress.hero] || HERO_BUDDIES.jedi;
@@ -1337,9 +1353,33 @@ function toggleLanguage() {
     L("Switched to English! Let's conquer math, Matt!", '已切換至繁體中文！一齊展開數學大冒險，Matt！'),
     b.color
   );
-  // If an unanswered practice question is active, regenerate it in the newly chosen language
-  if (uiState.tab === 'tests' && uiState.test.active && !uiState.test.finished && Object.keys(uiState.test.answers).length === 0) {
-    uiState.test.questions = uiState.test.questions.map(q => generateQuestion(q.topic, q.level || 1));
+  // Translate active test/quiz questions IN PLACE (same question, same numbers, same selected answer!)
+  if (uiState.test && uiState.test.active && Array.isArray(uiState.test.questions)) {
+    uiState.test.questions.forEach((q, i) => {
+      const mapped = syncQuestionLanguage(q, lang);
+      if (mapped && uiState.test.answers[i] !== undefined) {
+        const idx = mapped.oldChoices.indexOf(uiState.test.answers[i]);
+        if (idx >= 0 && mapped.newChoices[idx] !== undefined) {
+          uiState.test.answers[i] = mapped.newChoices[idx];
+        }
+      }
+    });
+  }
+  // Translate active choice-based mini-game question IN PLACE too
+  if (uiState.game && uiState.game.active && uiState.game.data && uiState.game.data.q) {
+    const q = uiState.game.data.q;
+    const mapped = syncQuestionLanguage(q, lang);
+    if (mapped && uiState.game.data.chosen !== null && uiState.game.data.chosen !== undefined) {
+      const idx = mapped.oldChoices.indexOf(uiState.game.data.chosen);
+      if (idx >= 0 && mapped.newChoices[idx] !== undefined) {
+        uiState.game.data.chosen = mapped.newChoices[idx];
+      }
+    }
+    if (uiState.game.feedback) {
+      uiState.game.feedback.text = uiState.game.feedback.ok
+        ? L(`Awesome! ${q.explanation}`, `太厲害了！${q.explanation}`)
+        : L(`Not quite — the answer is ${q.answer}. ${q.explanation}`, `差一點點 — 正確答案是 ${q.answer}。${q.explanation}`);
+    }
   }
   render();
 }
@@ -2311,6 +2351,16 @@ function renderColumnMathHTML(topStr, op, botStr, ansStr) {
 /* =========================================================================
    6. PROCEDURAL + CURATED QUESTION ENGINE (50+ Authentic Question Types)
    ========================================================================= */
+function makeSeededRand(seed) {
+  let s = seed >>> 0;
+  return function() {
+    s = (s + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function generateQuestion(topicId, level = 1) {
   const pool = QUESTION_BANKS[topicId] || QUESTION_BANKS.numbers;
   // Filter by level if available, else allow all up to level
@@ -2319,9 +2369,36 @@ function generateQuestion(topicId, level = 1) {
     const harder = eligible.filter(fn => (fn.minLevel || 1) >= 2);
     if (harder.length && Math.random() < 0.65) eligible = harder;
   }
-  const q = pick(eligible)(level);
-  q.topic = topicId;
-  q.level = level;
+  const fn = pick(eligible);
+  const seed = Math.floor(Math.random() * 0xFFFFFFFF) >>> 0;
+  const origRand = Math.random;
+  const origLang = progress.lang;
+  let qEn, qZh;
+  try {
+    progress.lang = 'en';
+    Math.random = makeSeededRand(seed);
+    qEn = fn(level);
+    progress.lang = 'zh';
+    Math.random = makeSeededRand(seed);
+    qZh = fn(level);
+  } finally {
+    Math.random = origRand;
+    progress.lang = origLang;
+  }
+  const active = origLang === 'zh' ? qZh : qEn;
+  const q = {
+    tag: active.tag,
+    prompt: active.prompt,
+    visual: active.visual,
+    answer: active.answer,
+    choices: active.choices.slice(),
+    hint: active.hint,
+    explanation: active.explanation,
+    topic: topicId,
+    level,
+    lang: origLang,
+    variants: { en: qEn, zh: qZh }
+  };
   return q;
 }
 
@@ -2678,7 +2755,7 @@ const QUESTION_BANKS = {
         prompt: L(r.qEn, r.qZh),
         visual: render3DCanvasHTML(r.shape, { width: 250, height: 185 }),
         answer: ans,
-        choices: shuffle(pool.filter(x => x !== ans)).slice(0, 3).concat(ans).sort(() => Math.random() - 0.5),
+        choices: shuffle(shuffle(pool.filter(x => x !== ans)).slice(0, 3).concat(ans)),
         hint: L('Drag the 3-D shape to check its flat faces (stacking) vs. curved surfaces (rolling)!', '用手轉動 3D 圖形，看看它有沒有平面（疊高）和曲面（滾動）！'),
         explanation: L(r.eEn, r.eZh)
       };
