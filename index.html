@@ -304,18 +304,25 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  @keyframes popIn {
-    0% { transform: scale(0.92); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+  @keyframes screenEnter {
+    0% { transform: translateY(5px); opacity: 0.78; }
+    100% { transform: translateY(0); opacity: 1; }
   }
-  .pop-in { animation: popIn 0.22s ease-out; }
+  .screen-enter { animation: screenEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
 
-  @keyframes wiggle {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
+  .balance-beam {
+    transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
   }
-  .wiggle { animation: wiggle 0.28s ease-in-out; }
+  .clock-hand {
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .screen-enter, .balance-beam, .clock-hand, .saber-blade-fill, .progress-fill {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 
   input[type="range"] {
     accent-color: var(--primary, #2563eb);
@@ -1315,7 +1322,7 @@ function renderBalanceSVG(leftLabel, rightLabel, tiltDeg = 0) {
   return `<svg viewBox="0 0 300 132" class="w-full max-w-xs mx-auto block" role="img" aria-label="Balance scale comparing ${leftLabel} and ${rightLabel}">
     <polygon points="150,74 128,122 172,122" fill="color-mix(in srgb, var(--foreground, #182033) 14%, var(--card, #ffffff))" stroke="var(--foreground, #182033)" stroke-width="2.2" stroke-linejoin="round"/>
     <line x1="95" y1="122" x2="205" y2="122" stroke="var(--foreground, #182033)" stroke-width="4" stroke-linecap="round"/>
-    <g transform="rotate(${tiltDeg}, 150, 74)">
+    <g class="balance-beam" style="transform-origin: 150px 74px; transform: rotate(${tiltDeg}deg);">
       <line x1="48" y1="74" x2="252" y2="74" stroke="${color}" stroke-width="5" stroke-linecap="round"/>
       <rect x="24" y="34" width="84" height="36" rx="10" fill="color-mix(in srgb, var(--primary, #2563eb) 14%, var(--card, #ffffff))" stroke="var(--primary, #2563eb)" stroke-width="2.2"/>
       <text x="66" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="var(--foreground, #182033)">${leftLabel}</text>
@@ -2082,17 +2089,98 @@ function launchQuickPractice(topicId, level = 1) {
   startTestSession('practice', topicId, level, 6);
 }
 
+let lastViewKey = '';
+
+function getCurrentViewKey() {
+  if (uiState.tab === 'learn') return `learn:${uiState.activeWorld || 'map'}`;
+  if (uiState.tab === 'games') return `games:${uiState.game.active || 'hub'}:${uiState.game.completed ? 'done' : 'play'}`;
+  if (uiState.tab === 'tests') return `tests:${uiState.test.active ? (uiState.test.finished ? 'done' : 'run') : 'hub'}`;
+  return 'progress';
+}
+
+function morphAttributes(cur, next) {
+  const curAttrs = cur.attributes;
+  const nextAttrs = next.attributes;
+  for (let i = curAttrs.length - 1; i >= 0; i--) {
+    const name = curAttrs[i].name;
+    if (!next.hasAttribute(name)) cur.removeAttribute(name);
+  }
+  for (let i = 0; i < nextAttrs.length; i++) {
+    const { name, value } = nextAttrs[i];
+    if (name === 'value' && cur.tagName === 'INPUT') {
+      if (cur !== document.activeElement && cur.value !== value) cur.value = value;
+      continue;
+    }
+    if (cur.getAttribute(name) !== value) cur.setAttribute(name, value);
+  }
+  if ('disabled' in cur) {
+    const nextDisabled = next.hasAttribute('disabled');
+    if (cur.disabled !== nextDisabled) cur.disabled = nextDisabled;
+  }
+}
+
+function morphNode(cur, next) {
+  if (cur.nodeType !== next.nodeType || cur.nodeName !== next.nodeName || cur.namespaceURI !== next.namespaceURI) {
+    cur.parentNode.replaceChild(next.cloneNode(true), cur);
+    return;
+  }
+  if (cur.nodeType === 3 || cur.nodeType === 8) {
+    if (cur.nodeValue !== next.nodeValue) cur.nodeValue = next.nodeValue;
+    return;
+  }
+  if (cur.nodeType === 1) {
+    morphAttributes(cur, next);
+    morphChildren(cur, next);
+  }
+}
+
+function morphChildren(curParent, nextParent) {
+  const curNodes = curParent.childNodes;
+  const nextNodes = nextParent.childNodes;
+  const max = Math.max(curNodes.length, nextNodes.length);
+  for (let i = 0; i < max; i++) {
+    const curChild = curNodes[i];
+    const nextChild = nextNodes[i];
+    if (!curChild && nextChild) {
+      curParent.appendChild(nextChild.cloneNode(true));
+    } else if (curChild && !nextChild) {
+      while (curParent.childNodes.length > nextNodes.length) {
+        curParent.removeChild(curParent.lastChild);
+      }
+      break;
+    } else if (curChild && nextChild) {
+      morphNode(curChild, nextChild);
+    }
+  }
+}
+
 function render() {
   const main = document.getElementById('main-content');
+  let html = '';
   if (uiState.tab === 'learn') {
-    main.innerHTML = uiState.activeWorld ? renderLabView(uiState.activeWorld) : renderSyllabusMap();
+    html = uiState.activeWorld ? renderLabView(uiState.activeWorld) : renderSyllabusMap();
   } else if (uiState.tab === 'games') {
-    main.innerHTML = uiState.game.active ? renderActiveGame() : renderGamesHub();
+    html = uiState.game.active ? renderActiveGame() : renderGamesHub();
   } else if (uiState.tab === 'tests') {
-    main.innerHTML = uiState.test.active ? renderActiveTest() : renderTestsHub();
+    html = uiState.test.active ? renderActiveTest() : renderTestsHub();
   } else {
-    main.innerHTML = renderProgressDashboard();
+    html = renderProgressDashboard();
   }
+
+  const viewKey = getCurrentViewKey();
+  const isScreenChange = lastViewKey !== '' && viewKey !== lastViewKey;
+
+  if (!lastViewKey || isScreenChange || typeof document.createElement !== 'function') {
+    main.innerHTML = html;
+    if (isScreenChange && main.firstElementChild && main.firstElementChild.classList) {
+      main.firstElementChild.classList.add('screen-enter');
+    }
+  } else {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    morphChildren(main, tmp);
+  }
+  lastViewKey = viewKey;
 }
 
 /* =========================================================================
@@ -2105,7 +2193,7 @@ function renderSyllabusMap() {
   const buddy = HERO_BUDDIES[progress.hero] || HERO_BUDDIES.jedi;
 
   return `
-    <div class="space-y-5 pop-in">
+    <div class="space-y-5">
       <!-- Welcome Hero with Subtle Character Overlay & Sidekick Selector -->
       <section class="surface-card p-5 sm:p-6 relative overflow-hidden">
         <!-- Subtle Top Lego-Stud Accent Strip -->
@@ -2231,7 +2319,7 @@ function renderLabView(worldId) {
   else labBody = renderOlympiadLab();
 
   return `
-    <div class="space-y-4 pop-in">
+    <div class="space-y-4">
       <!-- Breadcrumb & World Switcher -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <button class="btn-secondary !min-h-[38px] text-sm" onclick="uiState.activeWorld=null; render();">
@@ -2866,7 +2954,7 @@ const GAMES_LIST = [
 function renderGamesHub() {
   const buddy = HERO_BUDDIES[progress.hero] || HERO_BUDDIES.jedi;
   return `
-    <div class="space-y-5 pop-in">
+    <div class="space-y-5">
       <div class="surface-card relative overflow-hidden p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="hero-watermark" style="right:10px; bottom:-24px; opacity:0.06;">
           ${renderHeroSVG(buddy.watermark, 108)}
@@ -3030,7 +3118,7 @@ function renderActiveGame() {
 
   if (g.completed) {
     return `
-      <div class="surface-card p-6 sm:p-8 max-w-xl mx-auto text-center space-y-4 pop-in">
+      <div class="surface-card p-6 sm:p-8 max-w-xl mx-auto text-center space-y-4">
         <div class="w-16 h-16 rounded-3xl mx-auto flex items-center justify-center bg-warning-soft text-warning-c">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
@@ -3134,7 +3222,7 @@ function renderActiveGame() {
   }
 
   return `
-    <div class="max-w-2xl mx-auto space-y-4 pop-in">
+    <div class="max-w-2xl mx-auto space-y-4">
       <div class="flex items-center justify-between">
         <button class="btn-secondary !min-h-[38px] text-sm" onclick="uiState.game.active=null; render();">← Arcade</button>
         <div class="flex items-center gap-2">
@@ -3170,7 +3258,7 @@ function renderTestsHub() {
   const weakest = WORLDS.slice().sort((a, b) => getWorldMastery(a.id) - getWorldMastery(b.id))[0];
 
   return `
-    <div class="space-y-5 pop-in">
+    <div class="space-y-5">
       <!-- Timed Mock Exam Cards -->
       <section class="surface-card p-5 sm:p-6 space-y-4">
         <div>
@@ -3350,7 +3438,7 @@ function renderActiveTest() {
     });
     const pct = Math.round((score / t.questions.length) * 100);
     return `
-      <div class="max-w-3xl mx-auto space-y-5 pop-in">
+      <div class="max-w-3xl mx-auto space-y-5">
         <div class="surface-card p-6 text-center space-y-3">
           <span class="badge-chip ${pct >= 80 ? 'bg-success-soft text-success-c' : 'bg-warning-soft text-warning-c'}">${t.mode === 'mock' ? 'Mock Exam Report Card' : 'Practice Summary'}</span>
           <h2 class="text-3xl font-black">${score} / ${t.questions.length} (${pct}%)</h2>
@@ -3409,7 +3497,7 @@ function renderActiveTest() {
   const answeredCount = Object.keys(t.answers).length;
 
   return `
-    <div class="max-w-2xl mx-auto space-y-4 pop-in">
+    <div class="max-w-2xl mx-auto space-y-4">
       <!-- Top Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <button class="btn-secondary !min-h-[38px] text-sm" onclick="if(uiState.test.timerId){clearInterval(uiState.test.timerId);uiState.test.timerId=null;} uiState.test.active=false; render();">← Exit</button>
@@ -3581,7 +3669,7 @@ function renderProgressDashboard() {
   const badgeIcons = ['lego', 'r2_droid', 'lightsaber', 'arc_reactor', 'lego_minifig', 'shield', 'batman', 'joker'];
 
   return `
-    <div class="space-y-5 pop-in">
+    <div class="space-y-5">
       <!-- Hero Stats -->
       <section class="surface-card relative overflow-hidden p-5 sm:p-6 space-y-4">
         <div class="hero-watermark" style="right:10px; bottom:-24px; opacity:0.06;">
