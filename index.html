@@ -750,7 +750,7 @@ function wTitle(w) { return isZh() ? w.titleZh : w.title; }
 function wShort(w) { return isZh() ? w.shortTitleZh : w.shortTitle; }
 
 /* =========================================================================
-   1. SYLLABUS DATA (Grounded in DBSPD G.1 Quizzes 1-8, G.2 Stretch & HKIMO)
+   1. SYLLABUS DATA (Grounded in HK Primary 1 Core, G.2 Stretch & HKIMO)
    ========================================================================= */
 const WORLDS = [
   {
@@ -761,8 +761,8 @@ const WORLDS = [
     shortTitle: 'Numbers',
     shortTitleZh: '數字',
     accent: 'var(--chart-1, #2563eb)',
-    papers: 'DBSPD G.1 Quiz 1–6 • HKIMO Number Theory',
-    papersZh: '男拔附小 G.1 測驗 1–6 • 奧數數論',
+    papers: 'HK G.1 Core • HKIMO Number Theory',
+    papersZh: '香港小一核心 • 奧數數論',
     tier: 'Core + Olympiad',
     tierZh: '核心 + 奧數',
     tagline: 'H-T-U place value, odd/even, ordinals (1st–30th), bead & digit puzzles, skip counting.',
@@ -788,8 +788,8 @@ const WORLDS = [
     shortTitle: 'Sums & Algebra',
     shortTitleZh: '運算代數',
     accent: 'var(--chart-2, #7c3aed)',
-    papers: 'DBSPD G.1 Quiz 1–8 • G.2 & HKIMO Algebra',
-    papersZh: '男拔附小 G.1 測驗 1–8 • 奧數代數',
+    papers: 'HK G.1 Core • G.2 & HKIMO Algebra',
+    papersZh: '香港小一核心 • 奧數代數',
     tier: 'Core + Olympiad',
     tierZh: '核心 + 奧數',
     tagline: 'Column form carry/borrow, missing-digit cryptarithms, symbol balance equations & multiplication.',
@@ -815,8 +815,8 @@ const WORLDS = [
     shortTitle: '3-D Shapes',
     shortTitleZh: '立體圖形',
     accent: 'var(--chart-3, #0891b2)',
-    papers: 'DBSPD G.1 Quiz 1–7 • HKIMO Geometry',
-    papersZh: '男拔附小 G.1 測驗 1–7 • 奧數幾何',
+    papers: 'HK G.1 Core • HKIMO Geometry',
+    papersZh: '香港小一核心 • 奧數幾何',
     tier: '3-D + Geometry',
     tierZh: '3D + 幾何',
     tagline: 'Interactive 3-D solids (drag to rotate, roll & stack), 2-D polygons, acute/right/obtuse angles.',
@@ -842,8 +842,8 @@ const WORLDS = [
     shortTitle: 'Time',
     shortTitleZh: '時間',
     accent: 'var(--chart-4, #d97706)',
-    papers: 'DBSPD G.1 Quiz 5–7 • Elapsed Time',
-    papersZh: '男拔附小 G.1 測驗 5–7 • 時間計算',
+    papers: 'HK G.1 Core • Elapsed Time',
+    papersZh: '香港小一核心 • 時間計算',
     tier: 'Core + Reasoning',
     tierZh: '核心 + 推理',
     tagline: "O'clock, quarter past/to, half past, a.m./p.m. order, elapsed time & inclusive calendar days.",
@@ -869,8 +869,8 @@ const WORLDS = [
     shortTitle: 'HK Money',
     shortTitleZh: '港幣',
     accent: 'var(--chart-5, #16a34a)',
-    papers: 'DBSPD G.1 Quiz 7–8 • G.2 Coin Stretch',
-    papersZh: '男拔附小 G.1 測驗 7–8 • 找續與換算',
+    papers: 'HK G.1 Core • G.2 Coin Stretch',
+    papersZh: '香港小一核心 • 找續與換算',
     tier: 'HK Core',
     tierZh: '香港核心',
     tagline: 'Authentic HK coins ($10 down to 10¢), 3-D coin exchange, exact payment, change & fewest coins.',
@@ -896,8 +896,8 @@ const WORLDS = [
     shortTitle: 'Measurement',
     shortTitleZh: '量度',
     accent: 'var(--chart-6, #e11d48)',
-    papers: 'DBSPD G.1 Quiz 4 & 8 • G.2 Weight & Map',
-    papersZh: '男拔附小 G.1 測驗 4及8 • 路線與天平',
+    papers: 'HK G.1 Core • G.2 Weight & Map',
+    papersZh: '香港小一核心 • 路線與天平',
     tier: 'Core + Graph Logic',
     tierZh: '核心 + 邏輯',
     tagline: 'Non-zero ruler reading, Octopus card units, m/cm conversion, shortest map routes & weight scales.',
@@ -923,8 +923,8 @@ const WORLDS = [
     shortTitle: 'Olympiad',
     shortTitleZh: '奧數',
     accent: 'var(--primary, #2563eb)',
-    papers: 'DBSPD Story Sums • G.2 & HKIMO Logic',
-    papersZh: '男拔附小應用題 • G.2 及 HKIMO 奧數',
+    papers: 'HK Story Sums • G.2 & HKIMO Logic',
+    papersZh: '香港應用題 • G.2 及 HKIMO 奧數',
     tier: 'IMO Challenge',
     tierZh: '奧數挑戰',
     tagline: '3-D bar models ("fewer/more than" traps), groups & remainders, queue & sharing puzzles.',
@@ -2473,7 +2473,7 @@ const QUESTION_BANKS = {
       };
     }, { minLevel: 1 }),
 
-    // 3. Bead Puzzle (DBSPD / Olympiad classic!)
+    // 3. Bead Puzzle (HK G.1 / Olympiad classic!)
     Object.assign((lvl) => {
       const cases = lvl >= 2
         ? [
@@ -2782,7 +2782,7 @@ const QUESTION_BANKS = {
       };
     }, { minLevel: 1 }),
 
-    // 2. Interactive 3-D Composite Tower Counting (DBSPD Paper H!)
+    // 2. Interactive 3-D Composite Tower Counting (Olympiad Classic!)
     Object.assign(() => {
       const asks = [
         { targetEn: 'Cylinders', targetZh: '圓柱體', ans: '2', eEn: 'There are 2 teal cylinders standing on the blue prism base!', eZh: '藍色柱體底座上共有 2 個青色圓柱體！' },
@@ -3612,10 +3612,10 @@ function renderAbacusLab() {
           </div>
         </div>
 
-        <!-- DBSPD Bead Challenge -->
+        <!-- Bead Challenge -->
         <div class="surface-card p-5 space-y-3 ${challengeSolved ? 'bg-success-soft' : ''}">
           <div class="flex items-center justify-between">
-            <span class="badge-chip bg-primary-soft text-primary-c">${L(`DBSPD Bead Mission ${challengeIdx + 1}/${ABACUS_CHALLENGES.length}`, `算珠挑戰 ${challengeIdx + 1}/${ABACUS_CHALLENGES.length}`)}</span>
+            <span class="badge-chip bg-primary-soft text-primary-c">${L(`Bead Mission ${challengeIdx + 1}/${ABACUS_CHALLENGES.length}`, `算珠挑戰 ${challengeIdx + 1}/${ABACUS_CHALLENGES.length}`)}</span>
             <button class="btn-secondary !min-h-[34px] !px-3 text-xs" onclick="uiState.abacus.challengeIdx=(uiState.abacus.challengeIdx+1)%ABACUS_CHALLENGES.length; uiState.abacus.challengeSolved=false; render();">${L('Next Mission →', '下一關 →')}</button>
           </div>
           <p class="font-bold text-sm">${L(ch.text, ch.textZh)}</p>
@@ -3731,7 +3731,7 @@ const SHAPE_3D_INFO = {
   prism:    { name: 'Prism (Cube/Cuboid)', nameZh: '柱體（正方體／長方體）', shortZh: '柱體', roll: false, stack: true,  point: false,
               note: 'All flat faces — stacks easily, cannot roll.', noteZh: '全由平面組成 — 可以穩固疊高，但不能滾動。' },
   cylinder: { name: 'Cylinder', nameZh: '圓柱體', shortZh: '圓柱體', roll: true, stack: true, point: false,
-              note: 'DBSPD Favorite! Has a curved side (rolls) + 2 flat circles (stacks)!', noteZh: '必考重點！有曲面可以滾動，也有上下兩個平圓面可以疊高！' },
+              note: 'Exam Favorite! Has a curved side (rolls) + 2 flat circles (stacks)!', noteZh: '必考重點！有曲面可以滾動，也有上下兩個平圓面可以疊高！' },
   pyramid:  { name: 'Pyramid', nameZh: '錐體（角錐）', shortZh: '錐體', roll: false, stack: false, point: true,
               note: 'Has a pointed top and flat triangular sides — cannot roll.', noteZh: '頂部有尖點，側面是三角形平面 — 不能滾動，也不能疊高。' },
   cone:     { name: 'Cone', nameZh: '圓錐體', shortZh: '圓錐體', roll: true, stack: false, point: true,
@@ -3930,7 +3930,7 @@ function renderClockCalendarLab() {
             `口訣：<strong>${c.calEnd} − ${c.calStart} + 1 = ${inclusiveDays}</strong>（緊記要 +1，才不會漏數第一天！）`
           )}</div>
         </div>
-        <button class="btn-secondary !min-h-[36px] text-xs" onclick="uiState.clock.calStart=27; uiState.clock.calEnd=30; render();">${L('Reset to DBSPD Example (27th–30th)', '重設為試卷例題（27日–30日）')}</button>
+        <button class="btn-secondary !min-h-[36px] text-xs" onclick="uiState.clock.calStart=27; uiState.clock.calEnd=30; render();">${L('Reset to Classic Example (27th–30th)', '重設為試卷例題（27日–30日）')}</button>
       </div>
     </div>
   `;
@@ -4117,7 +4117,7 @@ function renderMeasureRouteLab() {
 
       <!-- Shortest Path Explorer -->
       <div class="surface-card p-5 space-y-4">
-        <h3 class="font-extrabold text-lg">${L('Shortest Route Map (DBSPD Q8)', '最短路線地圖（歷屆奧數題）')}</h3>
+        <h3 class="font-extrabold text-lg">${L('Shortest Route Map (Olympiad)', '最短路線地圖（歷屆奧數題）')}</h3>
         <p class="text-sm text-muted">${L('Tap a route from the <strong>Bakery</strong> to the <strong>Bookstore</strong> to compare distances!', '點擊由<strong>麵包店</strong>到<strong>書店</strong>的路線，觀察英雄標記移動並比較路程！')}</p>
         ${renderRouteMapSVG(125, 70, 148, 59, m.routeChoice)}
         <div class="grid grid-cols-2 gap-2.5">
@@ -4587,7 +4587,7 @@ function renderTestsHub() {
       <!-- Timed Mock Exam Cards -->
       <section class="surface-card p-5 sm:p-6 space-y-4">
         <div>
-          <span class="badge-chip bg-warning-soft text-warning-c">${L('DBSPD & HKIMO Style', 'DBSPD 與 HKIMO 奧數題型')}</span>
+          <span class="badge-chip bg-warning-soft text-warning-c">${L('HK G.1 & HKIMO Style', '香港小一與 HKIMO 奧數題型')}</span>
           <h2 class="text-2xl font-black mt-1.5">${L('Timed Mock Missions', '限時模擬試卷任務')}</h2>
           <p class="text-sm text-muted">${L('Simulates real Hong Kong Grade 1 quizzes and primary Olympiad papers across all 7 topics, with full score breakdown & mistake review at the end.', '模擬真實香港小一測驗及小學奧數比賽，涵蓋 7 大課題，完成後即時生成成績分析及錯題詳解。')}</p>
         </div>
